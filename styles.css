@@ -601,32 +601,46 @@ button {
 @media (max-width: 640px) {
   .app-header {
     margin-bottom: var(--space-3);
-    gap: 8px;
-  }
-
-  /* Two tidy rows: brand + GitHub icon, then the controls at the left edge. */
-  .app-header {
+    gap: 6px;
     justify-content: flex-start;
+    flex-wrap: nowrap;
   }
 
-  .logo.brand {
-    order: 1;
-  }
-
-  .app-header > .github-link {
-    order: 2;
-    margin-left: auto;
+  /* One header row: owl at the left, compact controls at the right. */
+  .brand-name {
+    display: none;
   }
 
   .header-controls {
-    order: 3;
-    flex: 1 1 100%;
-    margin-left: 0;
-    justify-content: flex-start;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: auto;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .github-link {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 7px;
+    justify-content: center;
+  }
+
+  button.theme-toggle[aria-pressed] {
+    flex: 0 0 auto;
+    width: 40px;
+    justify-content: center;
   }
 
   .language-picker-toggle {
     max-width: min(170px, 48vw);
+  }
+
+  .language-picker-label {
+    display: none;
   }
 
   .happy-owl {
