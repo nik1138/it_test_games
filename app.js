@@ -122,8 +122,38 @@
   const sectionsRoot = document.getElementById('game-sections');
   const searchInput = document.getElementById('game-search');
   const countLabel = document.getElementById('game-count');
-  const languageSelect = document.getElementById('language-select');
   const themeToggle = document.getElementById('theme-toggle');
+
+  // Custom listbox picker (native <option> cannot contain SVG flags) — the
+  // same pattern and inline SVG flags the games use in LanguagePicker.
+  const LANGUAGES = [
+    { code: 'en', label: 'English' },
+    { code: 'fr', label: 'Français' },
+    { code: 'zh', label: '中文' },
+    { code: 'ru', label: 'Русский' },
+  ];
+  const pickerRoot = document.getElementById('language-picker');
+  const languageTrigger = document.getElementById('language-select');
+  const languageMenu = document.getElementById('language-options');
+  const languageOptions = [...document.querySelectorAll('.language-option')];
+
+  const STAR_PATH =
+    'M0 -1 L.221 -.309 L.951 -.309 L.357 .118 L.588 .809 L0 .382 L-.588 .809 L-.357 .118 L-.951 -.309 L-.221 -.309 Z';
+  function star(x, y, scale, rotate = 0) {
+    return `<path d="${STAR_PATH}" fill="#FFDE00" transform="translate(${x} ${y}) scale(${scale}) rotate(${rotate})"/>`;
+  }
+  function flagSvg(code) {
+    const inner =
+      code === 'fr'
+        ? '<rect width="12" height="24" fill="#0055A4"/><rect x="12" width="12" height="24" fill="#FFFFFF"/><rect x="24" width="12" height="24" fill="#EF4135"/>'
+        : code === 'zh'
+          ? `<rect width="30" height="20" fill="#EE1C25"/>${star(5, 5, 1.6)}${star(10, 1.5, 0.5, -30)}${star(12, 3.8, 0.5, -10)}${star(12, 6.8, 0.5, 10)}${star(10, 9.2, 0.5, 30)}`
+          : code === 'ru'
+            ? '<rect width="36" height="8" fill="#FFFFFF"/><rect y="8" width="36" height="8" fill="#0039A6"/><rect y="16" width="36" height="8" fill="#D52B1E"/>'
+            : '<rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30 M60,0 0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 60,30 M60,0 0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0V30M0,15H60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#C8102E" stroke-width="6"/>';
+    const viewBox = code === 'zh' ? '0 0 30 20' : code === 'en' ? '0 0 60 30' : '0 0 36 24';
+    return `<svg class="language-flag" viewBox="${viewBox}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${inner}</svg>`;
+  }
 
   let language = DEFAULT_LANGUAGE;
 
@@ -314,7 +344,17 @@
     setText('search-label', t.searchLabel);
     searchInput.placeholder = t.searchPlaceholder;
     setText('noscript-note', t.noscript);
-    languageSelect.value = language;
+    languageMenu.setAttribute('aria-label', t.language);
+    document.getElementById('language-flag').innerHTML = flagSvg(language);
+    document.getElementById('language-picker-label').textContent =
+      LANGUAGES.find((lang) => lang.code === language)?.label || language;
+    for (const option of languageOptions) {
+      const selected = option.dataset.code === language;
+      option.classList.toggle('is-selected', selected);
+      option.setAttribute('aria-selected', String(selected));
+      const check = option.querySelector('.language-option-check');
+      if (check) check.hidden = !selected;
+    }
     if (save) persist(LANGUAGE_KEY, language);
     applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
     render(searchInput.value);
@@ -324,8 +364,73 @@
     applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
   });
 
-  languageSelect.addEventListener('change', (event) => {
-    applyLanguage(event.target.value);
+  // Language picker: open/close, keyboard navigation, outside-click close.
+  let pickerOpen = false;
+
+  function setPickerOpen(open) {
+    pickerOpen = open;
+    languageTrigger.setAttribute('aria-expanded', String(open));
+    languageMenu.hidden = !open;
+    if (open) {
+      requestAnimationFrame(() => {
+        const selected =
+          languageOptions.find((option) => option.dataset.code === language) || languageOptions[0];
+        selected?.focus();
+      });
+    }
+  }
+
+  function chooseLanguage(code) {
+    setPickerOpen(false);
+    if (code !== language) applyLanguage(code);
+    languageTrigger.focus();
+  }
+
+  languageTrigger.addEventListener('click', () => setPickerOpen(!pickerOpen));
+
+  languageTrigger.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setPickerOpen(true);
+    } else if (event.key === 'Escape' && pickerOpen) {
+      event.preventDefault();
+      setPickerOpen(false);
+      languageTrigger.focus();
+    }
+  });
+
+  for (const [option] of languageOptions.map((option) => [option])) {
+    option.addEventListener('click', () => chooseLanguage(option.dataset.code));
+    option.addEventListener('keydown', (event) => {
+      const index = languageOptions.indexOf(option);
+      const focusCode = (code) => languageOptions.find((o) => o.dataset.code === code)?.focus();
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        focusCode(LANGUAGES[(index + 1) % LANGUAGES.length].code);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        focusCode(LANGUAGES[(index - 1 + LANGUAGES.length) % LANGUAGES.length].code);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        focusCode(LANGUAGES[0].code);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        focusCode(LANGUAGES[LANGUAGES.length - 1].code);
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        chooseLanguage(option.dataset.code);
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        setPickerOpen(false);
+        languageTrigger.focus();
+      } else if (event.key === 'Tab') {
+        setPickerOpen(false);
+      }
+    });
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    if (pickerOpen && !pickerRoot.contains(event.target)) setPickerOpen(false);
   });
 
   searchInput.addEventListener('input', (event) => render(event.target.value));

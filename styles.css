@@ -270,10 +270,105 @@ button {
   transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
 }
 
-/* The language picker shares the theme-toggle button look. */
-.language-select {
+/* ---------- Language picker (custom listbox with SVG flags, like the games) ---------- */
+
+.language-picker {
+  position: relative;
+  min-width: 0;
+}
+
+.language-picker-toggle {
+  max-width: min(220px, 60vw);
+}
+
+.language-picker-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.language-picker-caret {
+  flex: 0 0 auto;
+  font-size: 0.7em;
+  opacity: 0.75;
+}
+
+.language-flag {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 18px;
+  border: 1px solid var(--border-soft);
+  background: #fff;
+  vertical-align: middle;
+}
+
+.language-menu {
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max-content;
+  min-width: 196px;
+  max-width: min(280px, calc(100vw - 24px));
+  max-height: min(62vh, 340px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.language-menu[hidden] {
+  display: none;
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 1px;
+  background: transparent;
+  color: var(--text);
+  padding: 8px 10px;
   font: inherit;
-  appearance: auto;
+  text-align: left;
+  cursor: pointer;
+}
+
+.language-option:hover,
+.language-option:focus-visible {
+  background: var(--accent-soft);
+  outline: none;
+}
+
+.language-option:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.language-option.is-selected {
+  background: var(--bg);
+  font-weight: 800;
+}
+
+.language-option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.language-option-check {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 900;
 }
 
 .theme-toggle:hover {

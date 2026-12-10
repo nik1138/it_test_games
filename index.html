@@ -90,13 +90,51 @@
       </div>
 
       <div class="header-controls">
-        <label class="sr-only" for="language-select" id="language-label">Language</label>
-        <select id="language-select" class="theme-toggle language-select">
-          <option value="en">🇬🇧 English</option>
-          <option value="fr">🇫🇷 Français</option>
-          <option value="zh">🇨🇳 中文</option>
-          <option value="ru">🇷🇺 Русский</option>
-        </select>
+        <div class="language-picker" id="language-picker">
+          <button
+            id="language-select"
+            type="button"
+            class="theme-toggle language-picker-toggle"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="language-options"
+          >
+            <span class="sr-only"><span id="language-label">Language</span>: </span>
+            <span id="language-flag"><svg class="language-flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30 M60,0 0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 60,30 M60,0 0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0V30M0,15H60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#C8102E" stroke-width="6"/></svg></span>
+            <span class="language-picker-label" id="language-picker-label">English</span>
+            <span class="language-picker-caret" aria-hidden="true">▾</span>
+          </button>
+          <ul id="language-options" class="language-menu" role="listbox" aria-label="Language" hidden>
+            <li role="presentation">
+              <button type="button" role="option" id="language-option-en" class="language-option is-selected" aria-selected="true" tabindex="-1" data-code="en">
+                <svg class="language-flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30 M60,0 0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 60,30 M60,0 0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0V30M0,15H60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0V30M0,15H60" stroke="#C8102E" stroke-width="6"/></svg>
+                <span class="language-option-label">English</span>
+                <span class="language-option-check" aria-hidden="true">✓</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button type="button" role="option" id="language-option-fr" class="language-option" aria-selected="false" tabindex="-1" data-code="fr">
+                <svg class="language-flag" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="12" height="24" fill="#0055A4"/><rect x="12" width="12" height="24" fill="#FFFFFF"/><rect x="24" width="12" height="24" fill="#EF4135"/></svg>
+                <span class="language-option-label">Français</span>
+                <span class="language-option-check" aria-hidden="true" hidden>✓</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button type="button" role="option" id="language-option-zh" class="language-option" aria-selected="false" tabindex="-1" data-code="zh">
+                <svg class="language-flag" viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="30" height="20" fill="#EE1C25"/><path d="M0 -1 L.221 -.309 L.951 -.309 L.357 .118 L.588 .809 L0 .382 L-.588 .809 L-.357 .118 L-.951 -.309 L-.221 -.309 Z" fill="#FFDE00" transform="translate(5 5) scale(1.6)"/><path d="M0 -1 L.221 -.309 L.951 -.309 L.357 .118 L.588 .809 L0 .382 L-.588 .809 L-.357 .118 L-.951 -.309 L-.221 -.309 Z" fill="#FFDE00" transform="translate(10 1.5) scale(0.5) rotate(-30)"/><path d="M0 -1 L.221 -.309 L.951 -.309 L.357 .118 L.588 .809 L0 .382 L-.588 .809 L-.357 .118 L-.951 -.309 L-.221 -.309 Z" fill="#FFDE00" transform="translate(12 3.8) scale(0.5) rotate(-10)"/><path d="M0 -1 L.221 -.309 L.951 -.309 L.357 .118 L.588 .809 L0 .382 L-.588 .809 L-.357 .118 L-.951 -.309 L-.221 -.309 Z" fill="#FFDE00" transform="translate(12 6.8) scale(0.5) rotate(10)"/><path d="M0 -1 L.221 -.309 L.951 -.309 L.357 .118 L.588 .809 L0 .382 L-.588 .809 L-.357 .118 L-.951 -.309 L-.221 -.309 Z" fill="#FFDE00" transform="translate(10 9.2) scale(0.5) rotate(30)"/></svg>
+                <span class="language-option-label">中文</span>
+                <span class="language-option-check" aria-hidden="true" hidden>✓</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button type="button" role="option" id="language-option-ru" class="language-option" aria-selected="false" tabindex="-1" data-code="ru">
+                <svg class="language-flag" viewBox="0 0 36 24" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="36" height="8" fill="#FFFFFF"/><rect y="8" width="36" height="8" fill="#0039A6"/><rect y="16" width="36" height="8" fill="#D52B1E"/></svg>
+                <span class="language-option-label">Русский</span>
+                <span class="language-option-check" aria-hidden="true" hidden>✓</span>
+              </button>
+            </li>
+          </ul>
+        </div>
         <button
           id="theme-toggle"
           type="button"
