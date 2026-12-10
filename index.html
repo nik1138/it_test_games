@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%228%22 fill=%22%231d4ed8%22/><text x=%2222%22 y=%2268%22 font-family=%22monospace%22 font-size=%2250%22 font-weight=%22bold%22 fill=%22white%22>IT</text></svg>"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="The IT Test Games catalogue: JavaScript, TypeScript, Node.js, Deno and Bun; React, Vue, Angular, Svelte, Solid and React Native; Next.js, Nuxt, SvelteKit, Astro and Remix; Express, NestJS, Fastify and Hono quiz games."
+    />
+    <meta name="theme-color" content="#eef3f8" />
+    <title>IT Test Games</title>
+    <script>
+      // Apply the stored (or OS-preferred) theme before first paint to avoid a flash.
+      (function () {
+        var theme = 'light';
+        try {
+          var stored = window.localStorage.getItem('it-test-games-theme');
+          theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+        } catch (_) {
+          // Storage can be disabled. Keep a readable light theme.
+        }
+        document.documentElement.dataset.theme = theme;
+
+        // Same for the language: stored choice first, then the browser's
+        // preferred languages in order, then English.
+        var supported = ['en', 'fr', 'zh', 'ru'];
+        var language = 'en';
+        try {
+          var saved = window.localStorage.getItem('it-test-games-language');
+          if (supported.indexOf(saved) !== -1) {
+            language = saved;
+          } else {
+            var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+            for (var i = 0; i < prefs.length; i++) {
+              var code = String(prefs[i] || '').toLowerCase().split('-')[0];
+              if (supported.indexOf(code) !== -1) { language = code; break; }
+            }
+          }
+        } catch (_) {}
+        document.documentElement.lang = language;
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" id="skip-link">Skip to content</a>
+
+    <header class="app-header">
+      <div class="logo brand">
+        <svg
+          class="happy-owl"
+          viewBox="0 0 100 112"
+          role="img"
+          aria-label="Happy owl mascot"
+          id="brand-mascot"
+          focusable="false"
+        >
+          <path d="M22 30 29 8l18 16z" fill="#8b5a3c" />
+          <path d="M78 30 71 8 53 24z" fill="#8b5a3c" />
+          <path d="M22 30 29 8l18 16z" fill="#a56c43" opacity=".55" />
+          <path d="M78 30 71 8 53 24z" fill="#a56c43" opacity=".55" />
+          <ellipse cx="50" cy="59" rx="35" ry="42" fill="#9b6744" />
+          <ellipse cx="50" cy="66" rx="24" ry="29" fill="#f3dfbd" />
+          <path d="M16 55c-5 14 2 30 13 33-7-10-6-23 1-34z" fill="#794f35" />
+          <path d="M84 55c5 14-2 30-13 33 7-10 6-23-1-34z" fill="#794f35" />
+          <circle cx="50" cy="55" r="23" fill="#f8edd7" />
+          <circle cx="50" cy="55" r="23" fill="#fff" opacity=".15" />
+          <path d="M33 51q7-8 14 0" fill="none" stroke="#241b18" stroke-width="4" stroke-linecap="round" />
+          <path d="M53 51q7-8 14 0" fill="none" stroke="#241b18" stroke-width="4" stroke-linecap="round" />
+          <path d="M36 42q4-4 8 0" fill="none" stroke="#5b3725" stroke-width="2" stroke-linecap="round" />
+          <path d="M56 42q4-4 8 0" fill="none" stroke="#5b3725" stroke-width="2" stroke-linecap="round" />
+          <path d="M47 55h6l-3 7z" fill="#ef9f35" />
+          <path d="M50 62q-4 4-8 2" fill="none" stroke="#241b18" stroke-width="3" stroke-linecap="round" />
+          <circle cx="34" cy="59" r="4" fill="#e88f79" opacity=".45" />
+          <circle cx="66" cy="59" r="4" fill="#e88f79" opacity=".45" />
+          <path d="M39 98h8v8h-8zM53 98h8v8h-8z" fill="#ef9f35" />
+          <circle class="owl-sparkle" cx="82" cy="23" r="4" fill="#f4c95d" />
+          <circle class="owl-sparkle owl-sparkle-2" cx="17" cy="29" r="3" fill="#f4c95d" />
+        </svg>
+        <span class="brand-name">IT Test Games</span>
+      </div>
+
+      <div class="header-controls">
+        <label class="sr-only" for="language-select" id="language-label">Language</label>
+        <select id="language-select" class="theme-toggle language-select">
+          <option value="en">🇬🇧 English</option>
+          <option value="fr">🇫🇷 Français</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ru">🇷🇺 Русский</option>
+        </select>
+        <button
+          id="theme-toggle"
+          type="button"
+          class="theme-toggle"
+          aria-label="Toggle dark and light mode"
+          aria-pressed="false"
+        >
+          🌙 Dark
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content" class="card app-main" tabindex="-1">
+      <h1>IT Test Games</h1>
+      <p class="lead" id="catalogue-lead">
+
+      <div class="hub-toolbar">
+        <label class="sr-only" for="game-search" id="search-label">Search games</label>
+        <input
+          id="game-search"
+          class="game-search"
+          type="search"
+          placeholder="Search a game, framework or topic…"
+          autocomplete="off"
+        />
+        <p id="game-count" class="hub-count" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="game-sections"></div>
+
+      <noscript>
+        <p class="mode-help" id="noscript-note">This catalogue needs scripting enabled to list the games.</p>
+      </noscript>
+    </main>
+
+    <script src="./games.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
