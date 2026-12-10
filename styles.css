@@ -380,6 +380,17 @@ button {
   box-shadow: 0 0 0 var(--border);
 }
 
+.github-link {
+  text-decoration: none;
+}
+
+.github-link svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
 /* ---------- Main card ---------- */
 
 .card {

@@ -59,6 +59,7 @@
       mascot: 'Happy owl mascot',
       language: 'Language',
       themeToggle: 'Toggle dark and light mode',
+      githubRepo: 'View the project repository on GitHub',
       dark: '🌙 Dark',
       light: '☀️ Light',
       lead: 'Pick a technology and test yourself: interview-style theory, practical code reading, topic filters, lives and endless mode.',
@@ -75,6 +76,7 @@
       mascot: 'Mascotte hibou joyeuse',
       language: 'Langue',
       themeToggle: 'Basculer entre le mode sombre et le mode clair',
+      githubRepo: 'Voir le dépôt du projet sur GitHub',
       dark: '🌙 Sombre',
       light: '☀️ Clair',
       lead: "Choisissez une technologie et testez-vous : théorie d'entretien, lecture de code pratique, filtres par sujet, vies et mode sans fin.",
@@ -91,6 +93,7 @@
       mascot: 'Сова-талисман',
       language: 'Язык',
       themeToggle: 'Переключить тёмную и светлую тему',
+      githubRepo: 'Открыть репозиторий проекта на GitHub',
       dark: '🌙 Тёмная',
       light: '☀️ Светлая',
       lead: 'Выберите технологию и проверьте себя: теория для собеседований, практическое чтение кода, фильтры по темам, жизни и бесконечный режим.',
@@ -107,6 +110,7 @@
       mascot: '开心猫头鹰吉祥物',
       language: '语言',
       themeToggle: '切换深色和浅色模式',
+      githubRepo: '在 GitHub 上查看项目仓库',
       dark: '🌙 深色',
       light: '☀️ 浅色',
       lead: '选择一个技术方向来测试自己：面试理论、实践代码阅读、主题筛选、生命值和无限模式。',
@@ -340,6 +344,8 @@
     if (mascot) mascot.setAttribute('aria-label', t.mascot);
     setText('language-label', t.language);
     themeToggle.setAttribute('aria-label', t.themeToggle);
+    const githubLink = document.getElementById('github-link');
+    if (githubLink) githubLink.setAttribute('aria-label', t.githubRepo);
     setText('catalogue-lead', t.lead);
     setText('search-label', t.searchLabel);
     searchInput.placeholder = t.searchPlaceholder;
