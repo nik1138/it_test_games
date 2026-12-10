@@ -601,6 +601,32 @@ button {
 @media (max-width: 640px) {
   .app-header {
     margin-bottom: var(--space-3);
+    gap: 8px;
+  }
+
+  /* Two tidy rows: brand + GitHub icon, then the controls at the left edge. */
+  .app-header {
+    justify-content: flex-start;
+  }
+
+  .logo.brand {
+    order: 1;
+  }
+
+  .app-header > .github-link {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .header-controls {
+    order: 3;
+    flex: 1 1 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .language-picker-toggle {
+    max-width: min(170px, 48vw);
   }
 
   .happy-owl {
@@ -618,6 +644,24 @@ button {
     font-size: 0.74rem;
   }
 
+  /* Compact: theme becomes an icon-only button on phones. */
+  button.theme-toggle[aria-pressed] {
+    font-size: 0;
+    gap: 0;
+  }
+
+  button.theme-toggle[aria-pressed='true']::before {
+    content: '☀️';
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  button.theme-toggle[aria-pressed='false']::before {
+    content: '🌙';
+    font-size: 1rem;
+    line-height: 1;
+  }
+
   .card {
     width: calc(100% - 16px);
     padding: var(--space-4) var(--space-3);
@@ -626,6 +670,12 @@ button {
 
   .lead {
     font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .language-picker-label {
+    display: none;
   }
 }
 
