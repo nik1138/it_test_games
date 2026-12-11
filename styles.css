@@ -12,6 +12,30 @@
   --font-size-base: 1rem;
   --line-height-base: 1.55;
   --line-height-tight: 1.2;
+  --line-height-code: 1.6;
+  --font-code: 'JetBrains Mono', var(--font-mono);
+
+  /* Type scale by role — components use these tokens, not raw sizes/weights */
+  --font-size-xs: 0.75rem;
+  --font-size-label: 0.72rem;
+  --font-size-sm: 0.88rem;
+  --font-size-feedback: 0.92rem;
+  --font-size-answer: 0.95rem;
+  --font-size-button: 0.95rem;
+  --font-size-key: 0.8rem;
+  --font-size-review: 0.98rem;
+  --font-size-md: 1.05rem;
+  --font-size-prompt: clamp(1rem, 2.2vw, 1.08rem);
+  --font-size-code: clamp(0.9rem, 2.8vw, 1rem);
+  --font-size-title: clamp(1.25rem, 3.6vw, 1.7rem);
+  --font-size-heading: clamp(1.1rem, 2.6vw, 1.35rem);
+  --font-size-display: clamp(1.45rem, 4.6vw, 2.25rem);
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -24,8 +48,10 @@
 
   --radius: 2px;
   --border-width: 2px;
-  --content-width: 820px;
-  --content-width-wide: 900px;
+  --content-width: 720px;
+  --content-width-wide: 760px;
+  /* Reading measure for question/feedback prose. */
+  --measure: 68ch;
   --touch-target: 48px;
 }
 
